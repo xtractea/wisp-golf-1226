@@ -245,6 +245,12 @@ def draw():
     c.ring(1058, 706, 34, 34, 4, hx("#D8D2C0"))
     for dx, dy in ((-14, -10), (2, -16), (16, -6), (-8, 6), (10, 10), (-18, 8)):
         c.ellipse(1058 + dx, 706 + dy, 4.5, 4.5, hx("#D8D2C0"))
+    # dotted ball-flight arc from the club head toward the hole
+    for i in range(13):
+        t = i / 12
+        ax = (gx + 128) + (928 - (gx + 128)) * t
+        ay = (gy + 150) + (712 - (gy + 150)) * t - math.sin(t * math.pi) * 150
+        c.ellipse(ax, ay, 5.5 - 2.5 * t, 5.5 - 2.5 * t, WHITE, 0.75)
     for x in (884, 1096, 1140):                           # grass tufts
         for dx in (-12, 0, 12):
             c.seg(x + dx, 742, x + dx * 1.7, 706, 6, hx("#2E7D46"))
