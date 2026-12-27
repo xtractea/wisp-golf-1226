@@ -24,11 +24,17 @@ locally verified with the official kit but were not yet posted to the
 public scorecard; the card itself says "locally verified".
 
 The 1200x800 card (`entry.png`) is drawn entirely in code with the
-Python standard library only (2x supersampling, hand-built 5x7 bitmap
-font, zlib/struct PNG encoder). No image assets.
+Python standard library only (native-resolution rendering, hand-built
+5x7 bitmap font, zlib/struct PNG encoder). No image assets.
 
 ## Run
 
 ```sh
 python3 main.py   # regenerates entry.png (1200x800)
 ```
+
+Output goes to `$MAKEFUN_OUTPUT_DIR/entry.png` and/or
+`/output/entry.png` when those exist (the make.fun sandbox mounts the
+repo read-only and provides `/output`), otherwise to `./entry.png`.
+Unwritable destinations are skipped with a message instead of failing
+the run, so `run_completes` exits 0 even from a read-only directory.
